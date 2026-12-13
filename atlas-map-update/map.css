@@ -1,0 +1,64 @@
+@import url('map-data/leaflet.css');
+
+.patron-atlas {
+  position: relative; isolation: isolate; height: clamp(24rem, 55vh, 39rem); min-width: 0;
+  overflow: hidden; background: #d3e2e2; color: #233d40;
+  font-family: inherit; outline-offset: -3px;
+}
+.patron-atlas .leaflet-control-container { font-size: .85rem; }
+.patron-atlas .leaflet-control { font-family: inherit; }
+.patron-atlas .leaflet-control-zoom, .patron-atlas .atlas-reset {
+  border: 1px solid #c2c6bb; border-radius: 6px; overflow: hidden; background: #fbfaf6;
+  box-shadow: 0 2px 6px #19353519;
+}
+.patron-atlas .leaflet-control-zoom a { background: #fbfaf6; color: #18343e; width: 36px; height: 36px; line-height: 36px; }
+.patron-atlas .atlas-reset button { font-family: inherit; font-size: .85rem; font-weight: 600; line-height: 1.2; color: #193744; padding: 9px 13px; background: #fbfaf6; border: 0; cursor: pointer; }
+.patron-atlas .atlas-reset button:hover, .patron-atlas .leaflet-control-zoom a:hover { background: #e7ece3; }
+.patron-atlas :focus-visible { outline: 3px solid #15668a; outline-offset: 2px; }
+.patron-atlas .leaflet-control-attribution { padding: 3px 6px; font-size: .68rem; line-height: 1.4; background: #f9f8f0ed; color: #42514d; }
+.patron-atlas .leaflet-control-attribution a { color: #284b58; }
+.patron-atlas .leaflet-control-scale-line { border-color: #687b77; color: #364d50; font-size: .76rem; background: #f9f8f0c7; }
+.patron-atlas .atlas-pin-icon { display: grid; place-items: center; border: none; background: transparent; }
+.patron-atlas .atlas-pin-core {
+  display: grid; place-items: center; width: 18px; height: 18px; box-sizing: border-box;
+  border: 3px solid #fffdf6; border-radius: 50%; background: #af572f; color: white;
+  box-shadow: 0 0 0 1px #8f4a32, 0 2px 4px #172e3852;
+}
+.patron-atlas .atlas-pin-icon.modern .atlas-pin-core { background: #254c5d; box-shadow: 0 0 0 1px #244653, 0 2px 4px #172e3852; }
+.patron-atlas .atlas-pin-icon.cluster .atlas-pin-core { width: 31px; height: 31px; font: 700 14px/1 system-ui,sans-serif; border-width: 2px; }
+.patron-atlas .atlas-pin-icon.mixed .atlas-pin-core { background: #394d4d; box-shadow: 0 0 0 1px #394d4d, 0 2px 4px #172e3852; }
+.patron-atlas .atlas-pin-icon.selected .atlas-pin-core { outline: 3px solid #bc6e3d6b; outline-offset: 4px; }
+.patron-atlas .atlas-pin-icon:hover .atlas-pin-core { transform: scale(1.13); }
+.patron-atlas .atlas-city-label { font-family: inherit; color: #213b3f; font-size: .82rem; font-weight: 600; line-height: 1.12; padding: 1px 3px; border: 0; box-shadow: none; background: transparent; white-space: normal; width: max-content; max-width: 148px; text-shadow: 0 1px 2px #fffef2, 1px 0 2px #fffef2, -1px 0 2px #fffef2, 0 -1px 2px #fffef2; }
+.patron-atlas .atlas-city-label::before { display: none; }
+.patron-atlas .atlas-country-label, .patron-atlas .atlas-water-label { white-space: nowrap; text-align:center; font-family: Georgia,serif; font-size: .78rem; letter-spacing: .14em; color: #65756a; text-shadow: 0 1px #fffdf3b3; pointer-events: none; }
+.patron-atlas .atlas-water-label { color: #587d85; font-size: .78rem; font-style: italic; letter-spacing: .03em; }
+.patron-atlas .atlas-country-russia { font-size: 1.08rem; letter-spacing: .34em; }
+.patron-atlas .leaflet-popup-content { margin: 14px 18px; min-width: 8rem; }
+.patron-atlas .atlas-place-choice { display: block; font-family: inherit; font-size: .92rem; color: #18343e; background: transparent; text-align: left; border: 0; padding: 8px 0; cursor: pointer; }
+@media (max-width: 650px) {
+  .patron-atlas { height: 26rem; max-height: 70svh; min-height: 18rem; }
+  .patron-atlas .atlas-country-label { font-size: .68rem; }
+  .patron-atlas .atlas-country-russia { font-size: .9rem; }
+  .patron-atlas .atlas-city-label { font-size: .77rem; max-width: 100px; }
+  .patron-atlas .leaflet-control-attribution { font-size: .6rem; }
+}
+.patron-atlas .atlas-online-ready { background-color: #eae9dd; }
+.patron-atlas .leaflet-atlas-online-pane, .patron-atlas .leaflet-atlas-region-pane, .patron-atlas .leaflet-atlas-region-labels-pane { pointer-events:none; }
+.patron-atlas .atlas-town-label { pointer-events:none; }
+.patron-atlas .atlas-town-label::before { content:''; display:block; width:4px; height:4px; background:#748378; border-radius:50%; transform:translate(-50%,-50%); }
+.patron-atlas .atlas-town-label span { display:block; width:max-content; max-width:110px; transform:translate(5px,-67%); font:500 11.5px/1.1 system-ui,sans-serif; color:#556457; text-shadow:0 1px 2px #fbfbf2,1px 0 2px #fbfbf2,-1px 0 2px #fbfbf2; }
+.patron-atlas .atlas-offline-note { position:absolute; z-index:900; top:51px; left:10px; padding:4px 7px; color:#46584c; background:#f7f6eced; font:500 .72rem/1.3 system-ui,sans-serif; border-radius:3px; pointer-events:none; }
+.patron-atlas .leaflet-control-attribution { max-width:min(100%,32rem); font-size:.65rem; }
+
+/* The date describes the specific event at this place. */
+.pagehead:has(+ .map-content) .lead { max-width: 1030px; }
+.map-content { padding-top: clamp(20px, 2.3vw, 36px); }
+.map-dates { display: grid; gap: .35rem; margin: .55rem 0 .25rem; font-size: .94rem; line-height: 1.4; }
+.map-event { display: grid; grid-template-columns: 4.1ch minmax(0,1fr); gap: .85em; }
+.map-event time { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.map-event span { overflow-wrap: anywhere; }
+.map-dates.compact { font-size: .84rem; color: var(--muted); gap: .2rem; margin: .32rem 0 .12rem; }
+.atlaspanel .placebtn small { font-size:.82rem; }
+.atlaspanel .placebtn { line-height: 1.4; }
+.atlaspanel .sources a { display:inline-block; margin-top:.4em; }
