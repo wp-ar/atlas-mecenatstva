@@ -150,12 +150,19 @@ function personPage(p) {
 }
 function mapPage() {
   const options=[...new Set(PLACES.map(v=>v.category))].sort((a,b)=>a.localeCompare(b,'ru'));
-  return pagehead(titles.map,'Выберите точку, чтобы узнать, кто поддержал это место и что изменилось благодаря его участию.')+'<section class="wrap content"><div class="maptools">'+eraTabs(mapEra,'mapera')+'<label>Сфера <select id="category"><option value="">Все сферы</option>'+options.map(v=>'<option '+(mapCategory===v?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></label></div><div class="atlaslayout"><div class="atlasview" id="atlas"></div><aside class="atlaspanel" aria-label="Места на карте" tabindex="-1"></aside></div></section>';
+  return pagehead(titles.map,'Для сравнения двух эпох я выбрал по пять мест для каждой. Включил только те проекты, для которых источники подтверждают вклад предпринимателя и результат его помощи. Выберите точку на карте или название в списке, чтобы узнать подробности.')+'<section class="wrap content map-content"><div class="maptools">'+eraTabs(mapEra,'mapera')+'<label>Сфера <select id="category"><option value="">Все сферы</option>'+options.map(v=>'<option '+(mapCategory===v?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></label></div><div class="atlaslayout"><div class="atlasview" id="atlas"></div><aside class="atlaspanel" aria-label="Места на карте" tabindex="-1"></aside></div></section>';
 }
 function visiblePlaces(){return PLACES.filter(v=>(mapEra==='all'||v.era===mapEra)&&(!mapCategory||v.category===mapCategory));}
+function mapDates(v, compact=false) {
+  const events = v.events || [[v.year, '']];
+  const rows = events.map(([year, event]) =>
+    '<span class="map-event"><time datetime="'+esc(year)+'">'+esc(year)+'</time><span>'+esc(event)+'</span></span>'
+  ).join('');
+  return '<span class="map-dates'+(compact?' compact':'')+'">'+rows+'</span>';
+}
 function selectedPlaceCard(v) {
   const officialLink = '<a class="button project-website" href="'+esc(v.website)+'" target="_blank" rel="noopener noreferrer">'+esc(v.websiteLabel)+'</a>';
-  return '<button class="panelback" data-showlist>К списку мест</button><span class="tag">'+esc(v.city)+' · '+esc(v.year)+'</span><h2>'+esc(v.name)+'</h2>'+image(v.id,v.name,'placephoto')+'<p>'+esc(v.text)+'</p>'+officialLink+'<h3>С этим местом связаны</h3>'+v.people.map(id=>'<a class="placeperson" href="#people/'+id+'">'+esc(PEOPLE.find(p=>p.id===id).name)+'</a>').join('')+'<span class="sources">'+linkOut(v.source,v.url)+'</span>';
+  return '<button class="panelback" data-showlist>К списку мест</button><span class="tag">'+esc(v.city)+'</span><h2>'+esc(v.name)+'</h2>'+mapDates(v)+image(v.id,v.name,'placephoto')+'<p>'+esc(v.text)+'</p>'+officialLink+'<h3>С этим местом связаны</h3>'+v.people.map(id=>'<a class="placeperson" href="#people/'+id+'">'+esc(PEOPLE.find(p=>p.id===id).name)+'</a>').join('')+'<span class="sources">'+[[v.source,v.url],...(v.moreSources || [])].map(([label,url])=>linkOut(label,url)).join('<br>')+'</span>';
 }
 // Keep the regional map data off reading pages. Ordered classic scripts also work in a local copy.
 const atlasScripts = [
@@ -188,7 +195,7 @@ async function showMap(id,scrollCard=false) {
   const selected=PLACES.find(v=>v.id===id);
   const items=visiblePlaces();
   const panel=document.querySelector('.atlaspanel');
-  panel.innerHTML=selected?selectedPlaceCard(selected):'<span class="tag">Указатель</span><h2>Места на карте</h2>'+(items.length?items.map(v=>'<button class="placebtn" data-place="'+v.id+'">'+esc(v.name)+'<small>'+esc(v.city)+' · '+v.year+'</small></button>').join(''):'<p class="empty">В этой эпохе пока нет мест выбранной сферы.</p><button class="tab" data-reset>Сбросить фильтры</button>');
+  panel.innerHTML=selected?selectedPlaceCard(selected):'<span class="tag">Указатель</span><h2>Места на карте</h2>'+(items.length?items.map(v=>'<button class="placebtn" data-place="'+v.id+'">'+esc(v.name)+'<small>'+esc(v.city)+'</small>'+mapDates(v,true)+'</button>').join(''):'<p class="empty">В этой эпохе пока нет мест выбранной сферы.</p><button class="tab" data-reset>Сбросить фильтры</button>');
   panel.scrollTop=0;
   if(scrollCard){panel.focus({preventScroll:true});if(window.matchMedia('(max-width:700px)').matches)panel.scrollIntoView({block:'start'});}
   if (!activeAtlas && !window.drawAtlas) {
@@ -235,7 +242,7 @@ function surveyPage() {
     </div>`;
 }
 function aboutPage() {
-  const resources=[...historySources,...comparisonSources,...PEOPLE.flatMap(p=>p.moreSources || []),...[...PLACES,...PEOPLE].map(v=>[v.source,v.url])].filter((s,i,a)=>a.findIndex(v=>v[1]===s[1])===i);
+  const resources=[...historySources,...comparisonSources,...[...PEOPLE,...PLACES].flatMap(p=>p.moreSources || []),...[...PLACES,...PEOPLE].map(v=>[v.source,v.url])].filter((s,i,a)=>a.findIndex(v=>v[1]===s[1])===i);
   return pagehead(titles.about,'Бизнес, который меняет Россию: от меценатов XIX века к предпринимателям XXI века')+'<section class="wrap content"><div class="article"><h2>Об исследовании</h2><p>Автор — Арсений Раков, ученик 10 «А» класса МАОУ Домодедовский лицей № 3 имени Героя Советского Союза Ю. П. Максимова. Научный руководитель — Светлана Юрьевна Гурьянова.</p><p>Цель проекта — проследить преемственность российского меценатства на примерах предпринимателей конца XIX — начала XX века и XXI века. Сравнение опирается на конкретные дела: покупку коллекций, строительство музеев, поддержку театров, научных исследований и просветительских программ.</p><p>Парк «Краснодар» включён как пример того, как предприниматель может повлиять на городскую среду. Он помогает увидеть, где поддержка культуры соприкасается с более широкими общественными инициативами.</p></div><div class="sourcebox"><h2>Источники</h2><ul>'+resources.map(([name,url])=>'<li>'+linkOut(name,url)+'</li>').join('')+'</ul></div><div class="sourcebox"><details><summary>Фотографии и портреты</summary><p>Изображения уменьшены и сохранены в формате WebP.</p><ul>'+[...PEOPLE,...PLACES].map(v=>'<li>'+esc(v.name)+' — '+credit(v.id)+'</li>').join('')+'</ul></details></div></section>';
 }
 function render() {

@@ -50,3 +50,15 @@
 .patron-atlas .atlas-town-label span { display:block; width:max-content; max-width:110px; transform:translate(5px,-67%); font:500 11.5px/1.1 system-ui,sans-serif; color:#556457; text-shadow:0 1px 2px #fbfbf2,1px 0 2px #fbfbf2,-1px 0 2px #fbfbf2; }
 .patron-atlas .atlas-offline-note { position:absolute; z-index:900; top:51px; left:10px; padding:4px 7px; color:#46584c; background:#f7f6eced; font:500 .72rem/1.3 system-ui,sans-serif; border-radius:3px; pointer-events:none; }
 .patron-atlas .leaflet-control-attribution { max-width:min(100%,32rem); font-size:.65rem; }
+
+/* The date describes the specific event at this place. */
+.pagehead:has(+ .map-content) .lead { max-width: 1030px; }
+.map-content { padding-top: clamp(20px, 2.3vw, 36px); }
+.map-dates { display: grid; gap: .35rem; margin: .55rem 0 .25rem; font-size: .94rem; line-height: 1.4; }
+.map-event { display: grid; grid-template-columns: 4.1ch minmax(0,1fr); gap: .85em; }
+.map-event time { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.map-event span { overflow-wrap: anywhere; }
+.map-dates.compact { font-size: .84rem; color: var(--muted); gap: .2rem; margin: .32rem 0 .12rem; }
+.atlaspanel .placebtn small { font-size:.82rem; }
+.atlaspanel .placebtn { line-height: 1.4; }
+.atlaspanel .sources a { display:inline-block; margin-top:.4em; }
