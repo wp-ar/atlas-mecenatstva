@@ -6,7 +6,7 @@ const menu = document.querySelector('.menu');
 const pin = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>';
 const atlasIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15"/></svg>';
 const eras = { all: 'Все эпохи', old: 'XIX – начало XX века', new: 'XXI век' };
-const titles = {home:'Главная',history:'История меценатства',epochs:'Сравнение эпох',people:'Меценаты',map:'Интерактивная карта',survey:'Результаты опроса',about:'О проекте и источниках'};
+const titles = {home:'Главная',history:'История меценатства',epochs:'Сравнение эпох',people:'Меценаты',map:'Интерактивная карта',facts:'Это интересно',survey:'Результаты опроса',about:'О проекте и источниках'};
 let peopleEra = 'all';
 let mapEra = 'all';
 let mapCategory = '';
@@ -34,9 +34,109 @@ function pagehead(title, lead) {
 function personCard(p) {
   return '<a class="card" href="#people/'+p.id+'"><div class="cardimage">'+image(p.id,'Портрет. '+p.name)+'</div><span class="tag">'+esc(p.years)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.intro)+'</p></a>';
 }
+const projectTitle = 'Российское меценатство: традиции и современность';
+const school = 'МАОУ Домодедовский лицей №3 им. Героя Советского Союза Ю.П. Максимова';
 function homePage() {
   const featured = ['tretyakov','mamontov','potanin'].map(id => PEOPLE.find(p=>p.id === id));
-  return '<section class="hero wrap"><div><div class="eyebrow">Интерактивный исторический атлас</div><h1>Бизнес, который <em>меняет Россию</em></h1><p class="lead">От меценатов XIX века к предпринимателям XXI века. Как частные коллекции, театры и фонды меняли культурную жизнь страны?</p><div class="actions">'+button('Исследовать карту','#map',false,atlasIcon)+button('Об истории','#history',true)+'</div><div class="byline"><strong>Арсений Раков</strong><span class="dot"></span>10 «А» класс<span class="dot"></span>Домодедово</div></div><a class="herofigure" href="#map/gallery" aria-label="Третьяковская галерея на карте">'+image('hero','Фасад Третьяковской галереи в Лаврушинском переулке','',true)+'<div class="caption"><small>'+pin+' Москва · Лаврушинский переулок</small><b>Третьяковская галерея</b></div></a></section><section class="band"><div class="wrap introband"><h2>Что такое меценатство?</h2><div><p>Меценат помогает художнику написать картину, театру поставить спектакль, а музею — приобрести работу для коллекции. Так человек вкладывает собственные средства в искусство, науку и образование.</p>'+textLink('Как развивалось меценатство в России','#history')+'</div></div></section><section class="wrap content"><div class="sectionhead"><h2>Люди и их дела</h2>'+textLink('Все биографии','#people')+'</div><div class="cards homecards">'+featured.map(personCard).join('')+'</div></section>';
+  return `<section class="hero wrap">
+    <div class="herotext">
+      <div class="eyebrow">Проект по обществознанию</div>
+      <h1>Российское меценатство: <em>традиции и современность</em></h1>
+      <p class="lead">Как частное собрание картин стало городской галереей? И кто помогает музеям, театрам и учёным сегодня?</p>
+      <div class="actions">${button('Исследовать карту','#map',false,atlasIcon)}${button('Это интересно','#facts',true)}</div>
+      <div class="byline">
+        <div class="author"><strong>Арсений Раков</strong><span class="dot"></span>10 «А» класс<span class="dot city"></span><span class="city">Домодедово</span></div>
+        <div class="school">${school.replace(' им.', ' <br>им.')}</div>
+      </div>
+    </div>
+    <a class="herofigure" href="#map/gallery" aria-label="Третьяковская галерея на карте">
+      ${image('hero','Фасад Третьяковской галереи в Лаврушинском переулке','',true)}
+      <div class="caption"><small>${pin} Москва · Лаврушинский переулок</small><b>Третьяковская галерея</b></div>
+    </a>
+  </section>
+  <section class="band"><div class="wrap introband"><h2>Что такое меценатство?</h2>
+    <div><p>Меценат помогает художнику написать картину, театру поставить спектакль, а музею — приобрести работу для коллекции. Так человек вкладывает собственные средства в искусство, науку и образование.</p>
+    ${textLink('Как развивалось меценатство в России','#history')}</div></div></section>
+  <section class="wrap content"><div class="sectionhead"><h2>Люди и их дела</h2>${textLink('Все биографии','#people')}</div>
+    <div class="cards homecards">${featured.map(personCard).join('')}</div>
+  </section>
+  <section class="band"><div class="wrap introband"><h2>Это интересно</h2><div>
+    <p>Владельцу мануфактуры Савве Морозову понадобились особые фонари и стёкла. С их помощью он собирался устроить восход луны прямо в театре.</p>
+    ${textLink('Прочитать историю постановки','#facts/art-theatre')}
+  </div></div></section>`;
+}
+function sourceDetails(rows, caption='Источники') {
+  const links = rows.filter((item,index,list)=>list.findIndex(i=>i[1]===item[1])===index);
+  return `<details class="biosources"><summary>${caption}</summary><ul>${links.map(s=>'<li>'+linkOut(...s)+'</li>').join('')}</ul></details>`;
+}
+function extraNote(text, placeId, compact=false) {
+  return `<aside class="factnote${compact?' compact':''}">
+    <span class="tag">Это интересно</span><p>${esc(text)}</p>
+    ${textLink(compact?'Прочитать историю':esc(STORIES[placeId].title),'#facts/'+placeId)}
+  </aside>`;
+}
+function storyTile(place) {
+  const story = STORIES[place.id];
+  return `<article><a class="storytile" href="#facts/${place.id}">
+    <div class="storyphoto">${image(place.id,place.name)}</div>
+    <div class="tag">${esc(place.city)}</div>
+    <h2>${esc(story.title)}</h2>
+    <p>${esc(story.text)}</p><span class="textlink">Читать дальше</span>
+  </a></article>`;
+}
+function businessSection() {
+  const museum = PLACES.find(v=>v.id==='hermitage');
+  return `<section class="corporate" id="business">
+    <div><div class="eyebrow">Бизнес и общество</div><h2>Как компании участвуют в жизни города</h2>
+      <p>Корпоративная социальная ответственность (КСО) означает, что компания учитывает, как её работа влияет на сотрудников, жителей и природу. Сюда относятся и условия труда, и сокращение загрязнения, и поддержка городских проектов.</p>
+    </div>
+    <div><h3>Зачем библиотеке фрезерный станок?</h3>
+      <p>В 2015 году в библиотеке № 3 Норильска открыли лабораторию «Фаблаб-Норильск». На средства программы «Мир новых возможностей» компании «Норникель» здесь оборудовали мастерскую с 3D-принтерами, лазерным и фрезерными станками. У горожан появилось место, где можно сделать деталь по собственному чертежу.</p>
+      <h3>Кто именно помог?</h3>
+      <p>Лабораторию поддержала компания «Норникель». С проектом «Добрый музей» Третьяковской галерее помог благотворительный фонд Владимира Потанина. А на покупку картины Малевича для Эрмитажа средства выделил сам предприниматель.</p>
+      <div class="storylinks">${textLink('Биография Владимира Потанина','#people/potanin')}${textLink('Эрмитаж на карте','#map/hermitage')}</div>
+      ${sourceDetails([REFERENCES.lab,REFERENCES.donors,REFERENCES.kind,[museum.source,museum.url]],'Источники о проектах бизнеса')}
+    </div>
+  </section>`;
+}
+function storyDetail(v) {
+  const s = STORIES[v.id];
+  const refs = [...s.sources.map(k=>REFERENCES[k]),[v.source,v.url],...(v.moreSources||[])];
+  const nextId = storyIds[(storyIds.indexOf(v.id)+1)%storyIds.length];
+  const people = v.people.map(id=>PEOPLE.find(p=>p.id===id));
+  return `<div class="wrap pagehead">
+    <div class="crumb"><a href="#home">Главная</a> / <a href="#facts">Это интересно</a></div>
+    <article class="storydetail">
+      <figure>${image(v.id,v.name,'',true)}<figcaption>${esc(v.name)} · ${credit(v.id)}</figcaption></figure>
+      <div><div class="eyebrow">${esc(v.city)}</div><h1>${esc(s.title)}</h1>
+        <p>${esc(s.text)}</p><p>${esc(s.extra)}</p>
+        <div class="actions">${button('Показать на карте','#map/'+v.id,false,pin)}
+        ${people.map(p=>button(esc(p.name),'#people/'+p.id,true)).join('')}</div>
+        ${v.id==='gallery'?textLink('Другие примеры помощи компаний','#facts/business'):''}
+        ${sourceDetails(refs,'Источники истории')}
+      </div>
+    </article>
+    <div class="nextstory"><a href="#facts">Все истории</a><a href="#facts/${nextId}">${esc(STORIES[nextId].title)}</a></div>
+    
+  </div>`;
+}
+const storyIds = Object.keys(STORIES);
+function factsPage(id) {
+  const v=PLACES.find(p=>p.id===id);
+  if(v) return storyDetail(v);
+  if(id==='business') return `<div class="wrap pagehead"><div class="crumb"><a href="#home">Главная</a> / <a href="#facts">Это интересно</a></div><h1>Корпоративная социальная ответственность</h1>${businessSection()}</div>`;
+  const featured=STORIES.gallery;
+  return pagehead(titles.facts,'Откуда взялись персики на портрете Серова и сколько весили книги, проданные на красноярской ярмарке? У каждого из десяти мест на карте своя история.')+
+  `<section class="wrap content storyindex">
+    <article class="featurestory">
+      <a class="storyportraits" href="#facts/gallery" aria-label="История картины Ильи Репина">${image('tretyakov','Павел Третьяков. Портрет работы Ильи Репина','',true)}</a>
+      <div><div class="eyebrow">Москва · Две эпохи</div><h2><a href="#facts/gallery">${featured.title}</a></h2>
+      <p>Павел Третьяков купил полотно Ильи Репина в XIX веке. Больше века спустя над той же картиной работали реставраторы. Почему понадобилась помощь транспортной группы?</p>
+      <div class="actions">${button('История картины','#facts/gallery')}${textLink('Как помогают компании','#facts/business')}</div></div>
+    </article>
+    <div class="storygrid">${storyIds.slice(1).map(key=>storyTile(PLACES.find(v=>v.id===key))).join('')}</div>
+    ${businessSection()}
+  </section>`;
 }
 const historySources = [
  ['Культура.РФ. Кто такие меценаты','https://www.culture.ru/s/vopros/metsenaty/'],
@@ -127,8 +227,10 @@ function epochPage() {
       <div class="compare-mobile">${stacked}</div></section>
       <div class="conclusion"><h2>В чём преемственность?</h2>
       <p>Преемственность особенно хорошо видна в практическом образовании. Для ученика владимирского училища первым шагом к профессии была работа в мастерской. Участник современной команды по робототехнике тоже осваивает инженерное дело, когда собирает и испытывает собственную конструкцию. За полтора столетия изменились инструменты и круг участников, а задача, которую помогли решить предприниматели, осталась узнаваемой.</p>
-      <p>Вторая часть гипотезы касается того, как организована помощь. Фонд Потанина даёт музейным командам возможность самим предлагать проекты. Но в 2002 году тот же Потанин лично выделил средства на покупку одного из вариантов «Чёрного квадрата» для Эрмитажа. Один предприниматель пользуется обеими формами поддержки. Поэтому по рассмотренным примерам можно говорить о том, как конкурсы и гранты дополнили традицию личного дара.</p>
-      <p>У парка Сергея Галицкого своя роль в этом сравнении. Горожанин может прийти туда ради прогулки, тренировки или концерта в амфитеатре. На таком примере видна граница между меценатством в узком смысле — поддержкой искусства и науки — и более широким участием предпринимателя в жизни своего города.</p></div>
+      <p>Изменился и порядок выбора проектов. Фонд Потанина даёт музейным командам возможность самим предлагать проекты. Но в 2002 году тот же Потанин лично выделил средства на покупку одного из вариантов «Чёрного квадрата» для Эрмитажа. Один предприниматель пользуется обеими формами поддержки. Поэтому по рассмотренным примерам можно говорить о том, как конкурсы и гранты дополнили традицию личного дара.</p>
+      <p>У парка Сергея Галицкого своя роль в этом сравнении. Горожанин может прийти туда ради прогулки, тренировки или концерта в амфитеатре. На таком примере видна граница между меценатством в узком смысле — поддержкой искусства и науки — и более широким участием предпринимателя в жизни своего города.</p>
+      <p>К инициативам отдельных предпринимателей добавляются программы компаний. Например, в Норильске промышленная компания оборудовала техническую лабораторию прямо в библиотеке.</p>
+      ${textLink('Как устроена корпоративная социальная ответственность','#facts/business')}</div>
       <div class="sourcebox"><details><summary>Источники к сравнению</summary><ul>${comparisonSources.map(([name,url])=>'<li>'+linkOut(name,url)+'</li>').join('')}</ul></details></div>
     </div>`;
 }
@@ -145,8 +247,9 @@ function credit(id) {
 }
 function personPage(p) {
   const places=PLACES.filter(v=>v.people.includes(p.id));
-  const sources=[[p.source,p.url],...(p.moreSources || [])];
-  return '<div class="wrap pagehead">'+crumbs(p.name,true)+'</div><article class="bio wrap content" style="padding-top:0"><figure>'+image(p.id,'Портрет. '+p.name,'portrait',true)+'<figcaption>'+credit(p.id)+'</figcaption></figure><div class="biotext"><div class="eyebrow">'+eras[p.era]+'</div><h1>'+esc(p.name)+'</h1><div class="date">'+esc(p.years)+'</div><p class="lead">'+esc(p.intro)+'</p>'+p.bio.map(s=>'<p>'+esc(s)+'</p>').join('')+'<details class="biosources"><summary>Источники биографии</summary><ul>'+sources.map(([name,url])=>'<li>'+linkOut(name,url)+'</li>').join('')+'</ul></details><h2>Места на карте</h2><div class="actions">'+places.map(v=>button(esc(v.name),'#map/'+v.id,true,pin)).join('')+'</div></div></article>';
+  const [note, ...refKeys] = BIO_NOTES[p.id];
+  const sources=[[p.source,p.url],...(p.moreSources || []),...refKeys.map(key=>REFERENCES[key])];
+  return '<div class="wrap pagehead">'+crumbs(p.name,true)+'</div><article class="bio wrap content" style="padding-top:0"><figure>'+image(p.id,'Портрет. '+p.name,'portrait',true)+'<figcaption>'+credit(p.id)+'</figcaption></figure><div class="biotext"><div class="eyebrow">'+eras[p.era]+'</div><h1>'+esc(p.name)+'</h1><div class="date">'+esc(p.years)+'</div><p class="lead">'+esc(p.intro)+'</p>'+p.bio.map((s,i)=>'<p>'+esc(s)+'</p>'+(i===1?extraNote(note,places[0].id):'')).join('')+sourceDetails(sources,'Источники биографии')+'<h2>Места на карте</h2><div class="actions">'+places.map(v=>button(esc(v.name),'#map/'+v.id,true,pin)).join('')+'</div></div></article>';
 }
 function mapPage() {
   const options=[...new Set(PLACES.map(v=>v.category))].sort((a,b)=>a.localeCompare(b,'ru'));
@@ -162,7 +265,7 @@ function mapDates(v, compact=false) {
 }
 function selectedPlaceCard(v) {
   const officialLink = '<a class="button project-website" href="'+esc(v.website)+'" target="_blank" rel="noopener noreferrer">'+esc(v.websiteLabel)+'</a>';
-  return '<button class="panelback" data-showlist>К списку мест</button><span class="tag">'+esc(v.city)+'</span><h2>'+esc(v.name)+'</h2>'+mapDates(v)+image(v.id,v.name,'placephoto')+'<p>'+esc(v.text)+'</p>'+officialLink+'<h3>С этим местом связаны</h3>'+v.people.map(id=>'<a class="placeperson" href="#people/'+id+'">'+esc(PEOPLE.find(p=>p.id===id).name)+'</a>').join('')+'<span class="sources">'+[[v.source,v.url],...(v.moreSources || [])].map(([label,url])=>linkOut(label,url)).join('<br>')+'</span>';
+  return '<button class="panelback" data-showlist>К списку мест</button><button type="button" class="viewpin" data-viewpin>Показать точку на карте</button><span class="tag">'+esc(v.city)+'</span><h2>'+esc(v.name)+'</h2>'+mapDates(v)+image(v.id,v.name,'placephoto')+'<p>'+esc(v.text)+'</p>'+extraNote(STORIES[v.id].note,v.id,true)+officialLink+'<h3>С этим местом связаны</h3>'+v.people.map(id=>'<a class="placeperson" href="#people/'+id+'">'+esc(PEOPLE.find(p=>p.id===id).name)+'</a>').join('')+sourceDetails([[v.source,v.url],...(v.moreSources || []),...STORIES[v.id].sources.map(k=>REFERENCES[k])],'Источники о месте');
 }
 // Keep the regional map data off reading pages. Ordered classic scripts also work in a local copy.
 const atlasScripts = [
@@ -197,7 +300,7 @@ async function showMap(id,scrollCard=false) {
   const panel=document.querySelector('.atlaspanel');
   panel.innerHTML=selected?selectedPlaceCard(selected):'<span class="tag">Указатель</span><h2>Места на карте</h2>'+(items.length?items.map(v=>'<button class="placebtn" data-place="'+v.id+'">'+esc(v.name)+'<small>'+esc(v.city)+'</small>'+mapDates(v,true)+'</button>').join(''):'<p class="empty">В этой эпохе пока нет мест выбранной сферы.</p><button class="tab" data-reset>Сбросить фильтры</button>');
   panel.scrollTop=0;
-  if(scrollCard){panel.focus({preventScroll:true});if(window.matchMedia('(max-width:700px)').matches)panel.scrollIntoView({block:'start'});}
+  if(scrollCard){panel.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'});if(window.matchMedia('(max-width:700px)').matches)panel.scrollIntoView({block:'start'});}
   if (!activeAtlas && !window.drawAtlas) {
     container.innerHTML = '<div class="map-status" role="status">Загружается карта…</div>';
   }
@@ -233,6 +336,12 @@ function surveyPage() {
           <div class="survey-links">${textLink('Третьяковская галерея на карте','#map/gallery')}${textLink('Парк «Краснодар» на карте','#map/krasnodar')}</div>
         </article>
       </section>
+      <section class="survey-overview observation">
+        <div><h2>Узнать фамилию и вспомнить дело</h2></div>
+        <div><p>В списке меценатов братьев Третьяковых отметили 29 человек. Когда я попросил самостоятельно назвать любое учреждение, связанное с меценатством, 15 из этих 29 участников указали Третьяковскую галерею, ещё шестеро привели другие примеры. Восемь человек не назвали ни одного учреждения.</p>
+          <p>Похожая картина сложилась с современными проектами. Из 19 человек, которые не выбрали ни одной фамилии современного предпринимателя, 12 слышали хотя бы об одном виде помощи бизнеса. Поэтому в атласе от портрета можно перейти к месту на карте и узнать, что именно сделал человек.</p>
+          ${textLink('Посмотреть биографии','#people')}</div>
+      </section>
       <section class="survey-result" aria-labelledby="survey-main-result">
         <div class="survey-stat"><strong>75 %</strong><span>участников видят преемственность хотя бы в малой мере</span></div>
         <div><h2 id="survey-main-result">Продолжается ли традиция?</h2>
@@ -242,8 +351,8 @@ function surveyPage() {
     </div>`;
 }
 function aboutPage() {
-  const resources=[...historySources,...comparisonSources,...[...PEOPLE,...PLACES].flatMap(p=>p.moreSources || []),...[...PLACES,...PEOPLE].map(v=>[v.source,v.url])].filter((s,i,a)=>a.findIndex(v=>v[1]===s[1])===i);
-  return pagehead(titles.about,'Бизнес, который меняет Россию: от меценатов XIX века к предпринимателям XXI века')+'<section class="wrap content"><div class="article"><h2>Об исследовании</h2><p>Автор — Арсений Раков, ученик 10 «А» класса МАОУ Домодедовский лицей № 3 имени Героя Советского Союза Ю. П. Максимова. Научный руководитель — Светлана Юрьевна Гурьянова.</p><p>Цель проекта — проследить преемственность российского меценатства на примерах предпринимателей конца XIX — начала XX века и XXI века. Сравнение опирается на конкретные дела: покупку коллекций, строительство музеев, поддержку театров, научных исследований и просветительских программ.</p><p>Парк «Краснодар» включён как пример того, как предприниматель может повлиять на городскую среду. Он помогает увидеть, где поддержка культуры соприкасается с более широкими общественными инициативами.</p></div><div class="sourcebox"><h2>Источники</h2><ul>'+resources.map(([name,url])=>'<li>'+linkOut(name,url)+'</li>').join('')+'</ul></div><div class="sourcebox"><details><summary>Фотографии и портреты</summary><p>Изображения уменьшены и сохранены в формате WebP.</p><ul>'+[...PEOPLE,...PLACES].map(v=>'<li>'+esc(v.name)+' — '+credit(v.id)+'</li>').join('')+'</ul></details></div></section>';
+  const resources=[...Object.values(REFERENCES),...historySources,...comparisonSources,...[...PEOPLE,...PLACES].flatMap(p=>p.moreSources || []),...[...PLACES,...PEOPLE].map(v=>[v.source,v.url])].filter((s,i,a)=>a.findIndex(v=>v[1]===s[1])===i);
+  return pagehead(titles.about,projectTitle)+'<section class="wrap content"><div class="article"><h2>Об исследовании</h2><p>«Атлас меценатства» — практическая часть учебно-исследовательской работы по обществознанию.</p><p>Автор — Арсений Раков, ученик 10 «А» класса '+school+'. Научный руководитель — Светлана Юрьевна Гурьянова.</p><p>Цель проекта — проследить преемственность российского меценатства на примерах предпринимателей конца XIX — начала XX века и XXI века. Сравнение опирается на примеры из истории музеев, театров, научных экспедиций и образовательных программ.</p><p>Парк «Краснодар» включён как пример того, как предприниматель может повлиять на городскую среду. Он помогает увидеть, где поддержка культуры соприкасается с более широкими общественными инициативами.</p></div><div class="sourcebox"><h2>Источники</h2><ul>'+resources.map(([name,url])=>'<li>'+linkOut(name,url)+'</li>').join('')+'</ul></div><div class="sourcebox"><details><summary>Фотографии и портреты</summary><p>Изображения уменьшены и сохранены в формате WebP.</p><ul>'+[...PEOPLE,...PLACES].map(v=>'<li>'+esc(v.name)+' — '+credit(v.id)+'</li>').join('')+'</ul></details></div></section>';
 }
 function render() {
   const [route='home',id] = location.hash.slice(1).split('/');
@@ -252,7 +361,8 @@ function render() {
   const selected=page==='map'&&PLACES.find(v=>v.id===id);
   const alreadyMap=lastPage==='map'&&page==='map';
   if(selected&&!visiblePlaces().includes(selected)){mapEra='all';mapCategory='';}
-  document.title=(p?p.name:titles[page])+' · Атлас меценатства';
+  const storyTitle=page==='facts'&&(id==='business'?'Корпоративная социальная ответственность':Object.hasOwn(STORIES,id)&&STORIES[id].title);
+  document.title=(page==='home'?projectTitle:p?p.name:storyTitle||selected?.name||titles[page])+' · Атлас меценатства';
   nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   nav.classList.remove('open'); menu.setAttribute('aria-expanded','false');
   if(alreadyMap){
@@ -261,11 +371,14 @@ function render() {
     showMap(id,Boolean(selected));return;
   }
   if(lastPage==='map'&&activeAtlas){activeAtlas.remove?.();activeAtlas=null;}
-  const routes={home:homePage,history:historyPage,epochs:epochPage,people:()=>p?personPage(p):peoplePage(),map:mapPage,survey:surveyPage,about:aboutPage};
+  const routes={home:homePage,history:historyPage,epochs:epochPage,people:()=>p?personPage(p):peoplePage(),map:mapPage,facts:()=>factsPage(id),survey:surveyPage,about:aboutPage};
   main.innerHTML=routes[page]();
   if(page==='map')showMap(id,false);
   window.scrollTo({top:0,behavior:'instant'});
   if(lastPage)main.focus({preventScroll:true});
+  if(selected && matchMedia('(max-width:700px)').matches) {
+    document.querySelector('.atlaspanel')?.scrollIntoView({block:'start',behavior:'instant'});
+  }
   lastPage=page;
 }
 function changeMapFilters(era,category) {
@@ -279,6 +392,9 @@ document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();
 menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open'))));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
 document.addEventListener('click',e=>{
+  if(e.target.closest('#nav a') && nav.classList.contains('open')) {
+    nav.classList.remove('open'); menu.setAttribute('aria-expanded','false');
+  }
   const b=e.target.closest('button');
   if(!b)return;
   if(b.dataset.era){peopleEra=b.dataset.era;const top=window.scrollY;main.innerHTML=peoplePage();document.querySelector('[data-era="'+peopleEra+'"]').focus({preventScroll:true});window.scrollTo({top,behavior:'instant'});}
@@ -286,6 +402,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.mapera)changeMapFilters(b.dataset.mapera,mapCategory);
   if(b.dataset.place)openMapPlace(b.dataset.place);
   if(b.hasAttribute('data-showlist'))location.hash='map';
+  if(b.hasAttribute('data-viewpin'))document.querySelector('.atlasview')?.scrollIntoView({block:'center'});
   if(b.hasAttribute('data-reset'))changeMapFilters('all','');
 });
 main.addEventListener('change',e=>{if(e.target.id==='category')changeMapFilters(mapEra,e.target.value);});

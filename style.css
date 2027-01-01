@@ -19,3 +19,155 @@
 .foot .foot-purpose{max-width:620px;line-height:1.55}.project-website{margin-top:14px}.atlas-city-label a{text-underline-offset:2px;pointer-events:auto}
 .survey{max-width:1220px}.survey h2{font-size:clamp(1.65rem,2.7vw,2.5rem);margin-bottom:13px}.survey p{max-width:68ch}.survey-overview,.survey-result{display:grid;grid-template-columns:1fr 1.65fr;gap:clamp(24px,4vw,60px);padding-block:24px;border-top:1px solid var(--line)}.survey-overview h2{margin-bottom:0}.survey-findings{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);padding-block:30px 38px;border-top:1px solid var(--line)}.survey-links{display:flex;flex-wrap:wrap;gap:0 16px}.survey-result{background:#eeece2;padding:clamp(20px,3vw,40px);gap:clamp(25px,4vw,60px)}.survey-result p+p{margin-top:12px}.survey-stat strong{font:400 clamp(3.3rem,6vw,5.5rem)/1.1 var(--serif);color:var(--accent);display:block}.survey-stat span{display:block;max-width:28ch;margin-top:8px}
 @media(max-width:700px){.survey-overview,.survey-result,.survey-findings{grid-template-columns:1fr}.survey-overview{gap:9px}.survey-result{gap:19px}}
+
+/* Титульная страница и подпись автора */
+.top nav{gap:clamp(16px,1.9vw,30px)}
+.top nav a{white-space:nowrap}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:clamp(30px,3.8vw,58px)}
+.herotext{min-width:0}
+.hero h1{font-size:clamp(2.6rem,6.1vw,5.55rem);line-height:1;letter-spacing:-.043em}
+.hero h1 em{font-size:.55em;line-height:1.18;letter-spacing:-.04em;margin-top:.24em}
+.hero .lead{max-width:49ch;margin-top:20px}
+.herofigure{aspect-ratio:auto;align-self:stretch;min-height:320px}
+.herofigure>img{object-position:50% 50%}
+.byline{display:block;border-top:1px solid var(--line);margin-top:24px;padding-top:15px;font-size:.925rem;line-height:1.45}
+.author{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.byline strong{font-weight:600}
+.school{font-size:.9rem;max-width:49ch;text-wrap:balance;color:#485753;margin-top:5px}
+.school,.storylinks a,.storydetail h1,.pagehead h1,.biotext h1,.card h3,.storygrid h2,.atlaspanel,.button,.factnote,.bio figcaption{overflow-wrap:anywhere}
+.card p,.atlaspanel p{font-size:1rem}
+.button{max-width:100%}
+.eyebrow,.tag{font-size:.82rem}
+.observation p+p{margin-top:12px}
+.viewpin{display:none}
+
+/* Небольшие истории в биографиях и карточках карты */
+.factnote{border-left:3px solid var(--accent);margin:23px 0;padding:16px 21px 18px;background:#eeeae0}
+.factnote .tag,.storytile .tag{color:var(--accent);display:block}
+.factnote p{margin:6px 0 0}
+.factnote .textlink{margin:9px 0 0}
+.factnote.compact{padding:10px 12px 12px;margin:16px 0 1px}
+.factnote.compact p{font-size:.95rem;line-height:1.5}
+.biosources{font-size:.93rem;overflow-wrap:anywhere}
+.biosources summary{color:var(--ink);font-weight:500;min-height:32px}
+.biosources ul{padding-left:20px}
+.sourcebox{overflow-wrap:anywhere}
+
+/* Это интересно */
+.storyindex{padding-top:32px;padding-bottom:0}
+.featurestory{display:grid;grid-template-columns:minmax(180px,.67fr) minmax(0,1.6fr);background:#193638;color:var(--paper);align-items:stretch}
+.storyportraits{position:relative;min-height:320px}
+.storyportraits img{position:absolute;height:100%;width:100%;object-fit:cover;object-position:50% 17%}
+.featurestory>div{padding:clamp(24px,3.6vw,56px);align-self:center}
+.featurestory h2{font-size:clamp(1.95rem,3.32vw,3rem);max-width:26ch;text-wrap:balance}
+.featurestory h2 a,.storytile{text-decoration:none}
+.featurestory .eyebrow,.featurestory .textlink{color:#f9cca7}
+.featurestory p{margin-top:16px;max-width:59ch}
+.featurestory .button{color:var(--ink);background:var(--paper);border-color:transparent}
+.featurestory .button:hover{background:#ffdfbe}
+.featurestory .actions,.storylinks{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.featurestory .textlink{margin:0;padding:8px 0}
+.storygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(18px,2.7vw,46px);margin-top:44px}
+.storytile{display:flex;flex-direction:column;align-items:start;height:100%}
+.storyphoto{width:100%;aspect-ratio:1.8;overflow:hidden;background:#e4e0d5}
+.storyphoto img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.storytile:hover img{transform:scale(1.035)}
+.storytile .tag{margin-block:16px 8px;letter-spacing:.085em}
+.storytile h2{font-size:clamp(1.54rem,2.18vw,2rem);text-wrap:balance}
+.storytile:hover h2,.nextstory a:hover{color:var(--accent)}
+.storytile p{margin:10px 0 12px;color:#41514c}
+.storytile .textlink{text-decoration:underline;margin-top:auto}
+.storydetail,.corporate{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,4.7vw,74px)}
+.storydetail{padding-block:16px 40px}
+.storydetail h1,.corporate h2{font-size:clamp(2rem,3.55vw,3.3rem);text-wrap:balance;letter-spacing:-.035em}
+.storydetail p,.corporate p{margin-top:14px;max-width:68ch}
+.storydetail p{font-size:1.08rem}
+.storydetail img{width:100%;height:auto;max-height:460px;object-fit:cover}
+.storydetail figcaption{font-size:.82rem;color:var(--muted);margin-top:9px}
+.nextstory{display:flex;gap:25px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-block:22px 40px}
+.nextstory a:first-child{flex:none;color:var(--accent)}
+.nextstory a+a{text-align:right;font:1.3rem/1.26 var(--serif)}
+.corporate{border-top:1px solid var(--line);margin-top:clamp(28px,4.5vw,70px);padding-block:clamp(34px,4vw,64px)}
+.corporate h3:not(:first-child){margin-top:22px}
+.corporate p{margin-top:10px}
+.corporate>div:first-child p{color:#42524e}
+.corporate .eyebrow{margin-bottom:14px}
+.nextstory+.corporate{margin-top:0}
+@media(min-width:1650px){.herofigure{max-height:none}}
+@media(max-width:1030px){
+  .top{min-height:67px}
+  .top .menu{display:inline-flex;min-height:40px;padding:7px 14px;background:transparent;color:var(--ink);border-color:var(--line)}
+  .top nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 5.35vw 14px;box-shadow:0 10px 15px #172e3214}
+  .top nav.open{display:grid;gap:0}
+  .top nav a{display:block;padding:10px 0;font-size:1rem}
+  .top nav a[aria-current]:after{display:none}
+  .storygrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .actions{gap:8px}
+  .hero .button{padding-inline:13px;font-size:.9rem}
+  .author{font-size:.87rem;gap:6px}
+}
+@media(max-width:850px){
+  .hero .button{padding-inline:11px;font-size:.875rem}
+  .hero .lead{font-size:1rem}.hero .eyebrow{font-size:.77rem;letter-spacing:.08em}
+  .hero .author{font-size:.82rem}
+  .hero .school{font-size:.86rem}
+  .hero .actions{gap:8px;margin-top:17px}
+  .hero .byline{margin-top:19px;padding-top:13px}
+}
+@media(max-width:700px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:28px}
+  .top{min-height:62px}
+  .hero h1{font-size:clamp(2.65rem,13.3vw,4.45rem)}
+  .hero .lead{margin-top:16px}
+  .herofigure{min-height:0;aspect-ratio:1.65}
+  .hero .author{font-size:.88rem;gap:8px}
+  .hero .school{font-size:.89rem}
+  .hero .button{font-size:.93rem;padding-inline:14px}
+  .featurestory,.storydetail,.corporate{grid-template-columns:1fr}
+  .featurestory>div{padding:24px 20px}
+  .featurestory .eyebrow{font-size:.77rem;letter-spacing:.09em}
+  .storyportraits{min-height:0;aspect-ratio:1.65}
+  .storyportraits img{object-position:50% 21%}
+  .storydetail{padding-top:4px;gap:20px}
+  .storydetail img{max-height:260px}
+  .storydetail p{font-size:1rem}
+  .nextstory{flex-direction:column;gap:14px}
+  .nextstory a+a{text-align:left}
+  .storygrid{gap:30px 18px;margin-top:30px}
+  .storyindex{padding-top:24px}
+  .factnote{padding:13px 15px}
+  .viewpin{display:block;color:var(--accent);background:none;border:none;padding:0 0 12px;text-decoration:underline;text-underline-offset:.2em;font-size:.95rem}
+  .atlaspanel{scroll-margin-top:10px}
+  .atlaslayout,.bio{grid-template-columns:minmax(0,1fr)}
+  .pagehead h1{font-size:clamp(2rem,9.3vw,3.25rem)}
+}
+@media(max-width:535px){.storygrid{grid-template-columns:1fr}}
+@media(max-width:390px){
+  .hero .author{font-size:.82rem;gap:6px}
+  .hero .button{padding-inline:10px;font-size:.87rem}
+  .hero .eyebrow{font-size:.75rem}
+  .top .brand{gap:7px;font-size:1rem}
+  .hero .button svg{display:none}
+  .hero .actions{gap:6px}
+  .hero .byline .school{font-size:.85rem}
+  .hero .byline .author{font-size:.8rem}
+  .top .menu{padding-inline:10px}
+  .maptools label{width:100%}
+  .maptools select{min-width:0;flex:1}
+  .caption small{font-size:.72rem;letter-spacing:0}
+  .caption b{font-size:1.2rem}
+}
+@media(max-width:345px){
+  .hero .button{font-size:.82rem;padding-inline:8px}
+  .hero .byline .author{gap:4px}
+  .top .brand{font-size:.95rem}
+  .cards{grid-template-columns:1fr}
+}
+
+.school{text-wrap:initial}
+@media(max-width:355px){
+ .hero h1{font-size:12.45vw}
+ .hero .eyebrow{letter-spacing:.04em}
+ .hero .eyebrow::before{width:18px}
+ .city{display:none}
+}
